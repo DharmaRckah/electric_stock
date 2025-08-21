@@ -1,0 +1,366 @@
+import React, { useState } from 'react';
+import { PlusIcon, SearchIcon, FilterIcon, ArrowUpDownIcon, ShieldIcon, CheckCircleIcon, XCircleIcon } from 'lucide-react';
+export function Warranty() {
+  const [activeTab, setActiveTab] = useState('active');
+  // Mock data for warranty claims
+  const warrantyClaims = [{
+    id: 'WC-001',
+    customer: 'John Smith',
+    product: 'AC Motor 2HP',
+    serialNumber: 'ACM-2023-45678',
+    issueDate: '2023-05-18',
+    issue: 'Motor overheating after 2 hours of operation',
+    status: 'Under Review',
+    resolution: null,
+    resolutionDate: null
+  }, {
+    id: 'WC-002',
+    customer: 'Sarah Johnson',
+    product: 'Centrifugal Pump 2HP',
+    serialNumber: 'CP-2023-12345',
+    issueDate: '2023-05-15',
+    issue: 'Pump not maintaining pressure',
+    status: 'Approved',
+    resolution: 'Replacement unit shipped',
+    resolutionDate: '2023-05-17'
+  }, {
+    id: 'WC-003',
+    customer: 'Mike Davis',
+    product: 'Circuit Breaker 30A',
+    serialNumber: 'CB-2023-78901',
+    issueDate: '2023-05-12',
+    issue: 'Breaker trips under normal load',
+    status: 'Pending Parts',
+    resolution: null,
+    resolutionDate: null
+  }, {
+    id: 'WC-004',
+    customer: 'Emily Wilson',
+    product: 'LED Panel Light 24W',
+    serialNumber: 'LED-2023-23456',
+    issueDate: '2023-05-10',
+    issue: 'Flickering light',
+    status: 'Rejected',
+    resolution: 'Damage due to improper installation',
+    resolutionDate: '2023-05-13'
+  }, {
+    id: 'WC-005',
+    customer: 'David Brown',
+    product: 'Voltage Regulator',
+    serialNumber: 'VR-2023-34567',
+    issueDate: '2023-05-08',
+    issue: 'Output voltage fluctuation',
+    status: 'Completed',
+    resolution: 'Replacement unit provided',
+    resolutionDate: '2023-05-11'
+  }];
+  // Filter warranty claims based on active tab
+  const filteredClaims = activeTab === 'all' ? warrantyClaims : activeTab === 'active' ? warrantyClaims.filter(claim => !['Completed', 'Rejected'].includes(claim.status)) : warrantyClaims.filter(claim => ['Completed', 'Rejected'].includes(claim.status));
+  const getStatusColor = status => {
+    switch (status) {
+      case 'Under Review':
+        return 'bg-yellow-100 text-yellow-800';
+      case 'Approved':
+        return 'bg-blue-100 text-blue-800';
+      case 'Pending Parts':
+        return 'bg-purple-100 text-purple-800';
+      case 'Completed':
+        return 'bg-green-100 text-green-800';
+      case 'Rejected':
+        return 'bg-red-100 text-red-800';
+      default:
+        return 'bg-gray-100 text-gray-800';
+    }
+  };
+  return <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h1 className="text-2xl font-bold">Warranty Claims</h1>
+        <button className="flex items-center bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg">
+          <PlusIcon size={18} className="mr-1" />
+          New Warranty Claim
+        </button>
+      </div>
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
+          <button className={`px-4 py-2 text-sm rounded-md ${activeTab === 'all' ? 'bg-white shadow' : 'text-gray-500'}`} onClick={() => setActiveTab('all')}>
+            All Claims
+          </button>
+          <button className={`px-4 py-2 text-sm rounded-md ${activeTab === 'active' ? 'bg-white shadow' : 'text-gray-500'}`} onClick={() => setActiveTab('active')}>
+            Active
+          </button>
+          <button className={`px-4 py-2 text-sm rounded-md ${activeTab === 'resolved' ? 'bg-white shadow' : 'text-gray-500'}`} onClick={() => setActiveTab('resolved')}>
+            Resolved
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <div className="relative">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <SearchIcon size={18} className="text-gray-400" />
+            </div>
+            <input type="text" placeholder="Search claims..." className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full md:w-64" />
+          </div>
+          <button className="flex items-center px-3 py-2 border border-gray-300 rounded-lg bg-white">
+            <FilterIcon size={18} className="mr-2 text-gray-500" />
+            Filter
+          </button>
+        </div>
+      </div>
+      <div className="bg-white rounded-lg shadow overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <div className="flex items-center">
+                    Claim ID
+                    <ArrowUpDownIcon size={14} className="ml-1" />
+                  </div>
+                </th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <div className="flex items-center">
+                    Customer
+                    <ArrowUpDownIcon size={14} className="ml-1" />
+                  </div>
+                </th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <div className="flex items-center">
+                    Product
+                    <ArrowUpDownIcon size={14} className="ml-1" />
+                  </div>
+                </th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <div className="flex items-center">
+                    Serial Number
+                    <ArrowUpDownIcon size={14} className="ml-1" />
+                  </div>
+                </th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <div className="flex items-center">
+                    Issue Date
+                    <ArrowUpDownIcon size={14} className="ml-1" />
+                  </div>
+                </th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <div className="flex items-center">
+                    Status
+                    <ArrowUpDownIcon size={14} className="ml-1" />
+                  </div>
+                </th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {filteredClaims.map(claim => <tr key={claim.id} className="hover:bg-gray-50">
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm font-medium text-indigo-600">
+                      {claim.id}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm font-medium">{claim.customer}</div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm">{claim.product}</div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm text-gray-500">
+                      {claim.serialNumber}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm text-gray-500">
+                      {claim.issueDate}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <span className={`px-2 py-1 text-xs rounded-full ${getStatusColor(claim.status)}`}>
+                      {claim.status}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <div className="flex space-x-2">
+                      <button className="px-2 py-1 bg-indigo-100 text-indigo-700 rounded hover:bg-indigo-200">
+                        View
+                      </button>
+                      {!['Completed', 'Rejected'].includes(claim.status) && <button className="px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200">
+                          Update
+                        </button>}
+                    </div>
+                  </td>
+                </tr>)}
+            </tbody>
+          </table>
+        </div>
+        {filteredClaims.length === 0 && <div className="text-center py-8 text-gray-500">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 mx-auto text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p className="mt-2">
+              No warranty claims found matching your criteria.
+            </p>
+          </div>}
+        <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
+          <div className="text-sm text-gray-500">
+            Showing {filteredClaims.length} of {warrantyClaims.length} warranty
+            claims
+          </div>
+          <div className="flex space-x-1">
+            <button className="w-8 h-8 flex items-center justify-center rounded-md text-gray-400 hover:bg-gray-100">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clipRule="evenodd" />
+              </svg>
+            </button>
+            <button className="w-8 h-8 flex items-center justify-center rounded-md bg-indigo-600 text-white">
+              1
+            </button>
+            <button className="w-8 h-8 flex items-center justify-center rounded-md text-gray-400 hover:bg-gray-100">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="bg-white rounded-lg shadow p-6">
+          <div className="flex items-center mb-4">
+            <ShieldIcon size={24} className="text-indigo-600 mr-3" />
+            <h3 className="text-lg font-medium">Warranty Summary</h3>
+          </div>
+          <div className="space-y-4">
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-gray-500">Total Claims</span>
+                <span className="font-medium">5</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-indigo-600 h-2 rounded-full" style={{
+                width: '100%'
+              }}></div>
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-gray-500">Active Claims</span>
+                <span className="font-medium">3 (60%)</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-blue-500 h-2 rounded-full" style={{
+                width: '60%'
+              }}></div>
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-gray-500">Completed</span>
+                <span className="font-medium">1 (20%)</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-green-500 h-2 rounded-full" style={{
+                width: '20%'
+              }}></div>
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-gray-500">Rejected</span>
+                <span className="font-medium">1 (20%)</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-red-500 h-2 rounded-full" style={{
+                width: '20%'
+              }}></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white rounded-lg shadow p-6">
+          <h3 className="text-lg font-medium mb-4">Recent Claim Activity</h3>
+          <div className="space-y-4">
+            <div className="flex items-start">
+              <div className="p-2 bg-yellow-100 rounded-full mr-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-yellow-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-sm font-medium">New claim submitted</p>
+                <p className="text-xs text-gray-500">WC-001 • 2 days ago</p>
+              </div>
+            </div>
+            <div className="flex items-start">
+              <div className="p-2 bg-blue-100 rounded-full mr-3">
+                <CheckCircleIcon size={16} className="text-blue-600" />
+              </div>
+              <div>
+                <p className="text-sm font-medium">Claim approved</p>
+                <p className="text-xs text-gray-500">WC-002 • 3 days ago</p>
+              </div>
+            </div>
+            <div className="flex items-start">
+              <div className="p-2 bg-purple-100 rounded-full mr-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-purple-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M11 17a1 1 0 001.447.894l4-2A1 1 0 0017 15V9.236a1 1 0 00-1.447-.894l-4 2a1 1 0 00-.553.894V17zM15.211 6.276a1 1 0 000-1.788l-4.764-2.382a1 1 0 00-.894 0L4.789 4.488a1 1 0 000 1.788l4.764 2.382a1 1 0 00.894 0l4.764-2.382zM4.447 8.342A1 1 0 003 9.236V15a1 1 0 00.553.894l4 2A1 1 0 009 17v-5.764a1 1 0 00-.553-.894l-4-2z" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-sm font-medium">Parts ordered for claim</p>
+                <p className="text-xs text-gray-500">WC-003 • 5 days ago</p>
+              </div>
+            </div>
+            <div className="flex items-start">
+              <div className="p-2 bg-red-100 rounded-full mr-3">
+                <XCircleIcon size={16} className="text-red-600" />
+              </div>
+              <div>
+                <p className="text-sm font-medium">Claim rejected</p>
+                <p className="text-xs text-gray-500">WC-004 • 7 days ago</p>
+              </div>
+            </div>
+            <div className="flex items-start">
+              <div className="p-2 bg-green-100 rounded-full mr-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-sm font-medium">Claim completed</p>
+                <p className="text-xs text-gray-500">WC-005 • 9 days ago</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white rounded-lg shadow p-6">
+          <h3 className="text-lg font-medium mb-4">Warranty Actions</h3>
+          <div className="grid grid-cols-1 gap-3">
+            <button className="flex items-center justify-center p-3 bg-indigo-100 text-indigo-700 rounded-lg hover:bg-indigo-200 transition-colors">
+              <PlusIcon size={18} className="mr-2" />
+              Submit New Claim
+            </button>
+            <button className="flex items-center justify-center p-3 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                <path fillRule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 000 2h.01a1 1 0 000-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clipRule="evenodd" />
+              </svg>
+              Generate Warranty Report
+            </button>
+            <button className="flex items-center justify-center p-3 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M8 5a1 1 0 100 2h5.586l-1.293 1.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L13.586 5H8zM12 15a1 1 0 100-2H6.414l1.293-1.293a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L6.414 15H12z" />
+              </svg>
+              Check Warranty Status
+            </button>
+            <button className="flex items-center justify-center p-3 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+              </svg>
+              View Warranty Analytics
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>;
+}
